@@ -26,6 +26,28 @@ msgid ""
 msgstr ""
 
 #. module: ssi_hr_recruitment
+#: code:addons/ssi_hr_recruitment/models/recruitment_reason_duration.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Validate recruitment reason duration\n"
+"Database ID: %s\n"
+"Problem: Duration already exists for this reason category and job grade\n"
+"Solution: Edit the existing duration instead of creating a new one\n"
+msgstr ""
+
+#. module: ssi_hr_recruitment
+#: code:addons/ssi_hr_recruitment/models/recruitment_reason_duration.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Validate recruitment reason duration\n"
+"Database ID: %s\n"
+"Problem: Duration is not greater than zero\n"
+"Solution: Set duration to at least 1 day\n"
+msgstr ""
+
+#. module: ssi_hr_recruitment
 #: code:addons/ssi_hr_recruitment/models/recruitment_vacancy.py:0
 #, python-format
 msgid ""
@@ -183,6 +205,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience__message_needaction
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience_mixin__message_needaction
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__message_needaction
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__message_needaction
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__message_needaction
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__message_needaction
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__message_needaction
@@ -194,6 +217,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_certification__active
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience__active
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience_mixin__active
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__active
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_duration__active
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__active
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__active
 msgid "Active"
@@ -223,6 +248,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience__activity_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience_mixin__activity_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__activity_ids
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__activity_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__activity_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__activity_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__activity_ids
@@ -240,6 +266,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience__activity_exception_decoration
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience_mixin__activity_exception_decoration
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__activity_exception_decoration
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__activity_exception_decoration
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__activity_exception_decoration
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__activity_exception_decoration
@@ -252,6 +279,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience__activity_state
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience_mixin__activity_state
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__activity_state
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__activity_state
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__activity_state
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__activity_state
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__activity_state
@@ -264,6 +292,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience__activity_type_icon
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience_mixin__activity_type_icon
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__activity_type_icon
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__activity_type_icon
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__activity_type_icon
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__activity_type_icon
@@ -293,6 +322,11 @@ msgstr ""
 #. module: ssi_hr_recruitment
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__all_recruited
 msgid "All Recruited"
+msgstr ""
+
+#. module: ssi_hr_recruitment
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__allowed_job_grade_ids
+msgid "Allowed Job Grades"
 msgstr ""
 
 #. module: ssi_hr_recruitment
@@ -424,11 +458,17 @@ msgid "Arabic / الْعَرَبيّة"
 msgstr ""
 
 #. module: ssi_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:ssi_hr_recruitment.recruitment_reason_duration_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: ssi_hr_recruitment
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_academic__message_attachment_count
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_certification__message_attachment_count
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience__message_attachment_count
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience_mixin__message_attachment_count
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__message_attachment_count
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__message_attachment_count
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__message_attachment_count
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__message_attachment_count
@@ -572,6 +612,11 @@ msgid "Category"
 msgstr ""
 
 #. module: ssi_hr_recruitment
+#: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_vacancy__reason_category_id
+msgid "Category of the reason why this vacancy is needed."
+msgstr ""
+
+#. module: ssi_hr_recruitment
 #: model_terms:ir.ui.view,arch_db:ssi_hr_recruitment.recruitment_applicant_view_form
 msgid "Certification"
 msgstr ""
@@ -616,6 +661,7 @@ msgid "City"
 msgstr ""
 
 #. module: ssi_hr_recruitment
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__code
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__code
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__code
 msgid "Code"
@@ -679,6 +725,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_language__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant_stage__create_uid
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__create_uid
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_duration__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__create_uid
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__create_uid
@@ -693,6 +741,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_language__create_date
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__create_date
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant_stage__create_date
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__create_date
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_duration__create_date
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__create_date
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__create_date
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__create_date
@@ -774,6 +824,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_language__display_name
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__display_name
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant_stage__display_name
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__display_name
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_duration__display_name
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__display_name
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__display_name
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__display_name
@@ -810,6 +862,16 @@ msgstr ""
 #: code:addons/ssi_hr_recruitment/models/recruitment_applicant.py:0
 #, python-format
 msgid "Duplicate employee"
+msgstr ""
+
+#. module: ssi_hr_recruitment
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_duration__duration
+msgid "Duration (Days)"
+msgstr ""
+
+#. module: ssi_hr_recruitment
+#: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_vacancy__reason_duration_id
+msgid "Duration row matching the reason category and job grade."
 msgstr ""
 
 #. module: ssi_hr_recruitment
@@ -951,6 +1013,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience__message_follower_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience_mixin__message_follower_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__message_follower_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__message_follower_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__message_follower_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__message_follower_ids
@@ -963,6 +1026,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience__message_channel_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience_mixin__message_channel_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__message_channel_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__message_channel_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__message_channel_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__message_channel_ids
@@ -975,6 +1039,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience__message_partner_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience_mixin__message_partner_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__message_partner_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__message_partner_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__message_partner_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__message_partner_ids
@@ -987,6 +1052,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_applicant_experience__activity_type_icon
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_applicant_experience_mixin__activity_type_icon
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_applicant__activity_type_icon
+#: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_reason_category__activity_type_icon
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_stage__activity_type_icon
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_stage_result__activity_type_icon
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_vacancy__activity_type_icon
@@ -1062,6 +1128,11 @@ msgid "Greek / Ελληνικά"
 msgstr ""
 
 #. module: ssi_hr_recruitment
+#: model_terms:ir.ui.view,arch_db:ssi_hr_recruitment.recruitment_reason_duration_view_search
+msgid "Group By"
+msgstr ""
+
+#. module: ssi_hr_recruitment
 #: model:ir.model.fields.selection,name:ssi_hr_recruitment.selection__applicant_language__name__gu_in
 msgid "Gujarati / ગુજરાતી"
 msgstr ""
@@ -1095,6 +1166,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_language__id
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__id
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant_stage__id
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__id
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_duration__id
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__id
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__id
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__id
@@ -1122,6 +1195,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience__activity_exception_icon
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience_mixin__activity_exception_icon
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__activity_exception_icon
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__activity_exception_icon
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__activity_exception_icon
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__activity_exception_icon
@@ -1134,6 +1208,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_applicant_experience__activity_exception_icon
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_applicant_experience_mixin__activity_exception_icon
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_applicant__activity_exception_icon
+#: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_reason_category__activity_exception_icon
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_stage__activity_exception_icon
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_stage_result__activity_exception_icon
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_vacancy__activity_exception_icon
@@ -1157,6 +1232,8 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_applicant_experience_mixin__message_unread
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_applicant__message_needaction
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_applicant__message_unread
+#: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_reason_category__message_needaction
+#: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_reason_category__message_unread
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_stage__message_needaction
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_stage__message_unread
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_stage_result__message_needaction
@@ -1172,6 +1249,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_applicant_experience__message_has_error
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_applicant_experience_mixin__message_has_error
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_applicant__message_has_error
+#: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_reason_category__message_has_error
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_stage__message_has_error
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_stage_result__message_has_error
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_vacancy__message_has_error
@@ -1200,6 +1278,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience__message_is_follower
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience_mixin__message_is_follower
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__message_is_follower
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__message_is_follower
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__message_is_follower
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__message_is_follower
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__message_is_follower
@@ -1239,6 +1318,13 @@ msgid "Japanese / 日本語"
 msgstr ""
 
 #. module: ssi_hr_recruitment
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_duration__job_grade_id
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__job_grade_id
+#: model_terms:ir.ui.view,arch_db:ssi_hr_recruitment.recruitment_reason_duration_view_search
+msgid "Job Grade"
+msgstr ""
+
+#. module: ssi_hr_recruitment
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience__job_level
 msgid "Job Level"
 msgstr ""
@@ -1248,6 +1334,22 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__job_id
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__job_id
 msgid "Job Position"
+msgstr ""
+
+#. module: ssi_hr_recruitment
+#: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_vacancy__job_grade_id
+msgid "Job grade of the vacancy. Used to pick the recruitment duration."
+msgstr ""
+
+#. module: ssi_hr_recruitment
+#: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_reason_duration__job_grade_id
+msgid ""
+"Job grade this duration applies to. Leave empty to apply to all job grades."
+msgstr ""
+
+#. module: ssi_hr_recruitment
+#: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_vacancy__allowed_job_grade_ids
+msgid "Job grades of the selected job position."
 msgstr ""
 
 #. module: ssi_hr_recruitment
@@ -1301,6 +1403,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_language____last_update
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant____last_update
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant_stage____last_update
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category____last_update
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_duration____last_update
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage____last_update
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result____last_update
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy____last_update
@@ -1315,6 +1419,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_language__write_uid
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__write_uid
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant_stage__write_uid
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__write_uid
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_duration__write_uid
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__write_uid
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__write_uid
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__write_uid
@@ -1329,6 +1435,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_language__write_date
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__write_date
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant_stage__write_date
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__write_date
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_duration__write_date
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__write_date
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__write_date
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__write_date
@@ -1388,6 +1496,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience__message_main_attachment_id
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience_mixin__message_main_attachment_id
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__message_main_attachment_id
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__message_main_attachment_id
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__message_main_attachment_id
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__message_main_attachment_id
@@ -1419,6 +1528,7 @@ msgid "Married"
 msgstr ""
 
 #. module: ssi_hr_recruitment
+#: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_reason_category__active
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_stage__active
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_stage_result__active
 msgid ""
@@ -1431,6 +1541,7 @@ msgid ""
 msgstr ""
 
 #. module: ssi_hr_recruitment
+#: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_reason_category__code
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_stage__code
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_stage_result__code
 msgid ""
@@ -1448,6 +1559,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience__message_has_error
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience_mixin__message_has_error
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__message_has_error
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__message_has_error
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__message_has_error
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__message_has_error
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__message_has_error
@@ -1460,6 +1572,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience__message_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience_mixin__message_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__message_ids
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__message_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__message_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__message_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__message_ids
@@ -1477,6 +1590,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience__my_activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience_mixin__my_activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__my_activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__my_activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__my_activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__my_activity_date_deadline
@@ -1488,6 +1602,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_certification__name
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience__name
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience_mixin__name
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__name
 msgid "Name"
 msgstr ""
 
@@ -1513,6 +1628,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience__activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience_mixin__activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__activity_date_deadline
@@ -1525,6 +1641,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience__activity_summary
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience_mixin__activity_summary
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__activity_summary
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__activity_summary
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__activity_summary
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__activity_summary
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__activity_summary
@@ -1537,6 +1654,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience__activity_type_id
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience_mixin__activity_type_id
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__activity_type_id
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__activity_type_id
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__activity_type_id
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__activity_type_id
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__activity_type_id
@@ -1567,6 +1685,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience_mixin__note
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__note
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant_stage__note
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__note
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__note
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__note
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__note
@@ -1580,6 +1699,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience__message_needaction_counter
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience_mixin__message_needaction_counter
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__message_needaction_counter
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__message_needaction_counter
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__message_needaction_counter
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__message_needaction_counter
@@ -1592,11 +1712,22 @@ msgid "Number of Children"
 msgstr ""
 
 #. module: ssi_hr_recruitment
+#: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_reason_duration__duration
+msgid "Number of days needed to recruit, counted from the start date."
+msgstr ""
+
+#. module: ssi_hr_recruitment
+#: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_vacancy__recruitment_duration
+msgid "Number of days needed to recruit, taken from the master."
+msgstr ""
+
+#. module: ssi_hr_recruitment
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_academic__message_has_error_counter
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_certification__message_has_error_counter
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience__message_has_error_counter
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience_mixin__message_has_error_counter
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__message_has_error_counter
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__message_has_error_counter
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__message_has_error_counter
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__message_has_error_counter
@@ -1609,6 +1740,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_applicant_experience__message_needaction_counter
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_applicant_experience_mixin__message_needaction_counter
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_applicant__message_needaction_counter
+#: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_reason_category__message_needaction_counter
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_stage__message_needaction_counter
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_stage_result__message_needaction_counter
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_vacancy__message_needaction_counter
@@ -1621,6 +1753,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_applicant_experience__message_has_error_counter
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_applicant_experience_mixin__message_has_error_counter
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_applicant__message_has_error_counter
+#: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_reason_category__message_has_error_counter
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_stage__message_has_error_counter
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_stage_result__message_has_error_counter
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_vacancy__message_has_error_counter
@@ -1638,6 +1771,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_applicant_experience__message_unread_counter
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_applicant_experience_mixin__message_unread_counter
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_applicant__message_unread_counter
+#: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_reason_category__message_unread_counter
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_stage__message_unread_counter
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_stage_result__message_unread_counter
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_vacancy__message_unread_counter
@@ -1730,6 +1864,29 @@ msgid "Reason"
 msgstr ""
 
 #. module: ssi_hr_recruitment
+#: model:ir.actions.act_window,name:ssi_hr_recruitment.recruitment_reason_category_action
+#: model:ir.ui.menu,name:ssi_hr_recruitment.recruitment_reason_category_menu
+msgid "Reason Categories"
+msgstr ""
+
+#. module: ssi_hr_recruitment
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_duration__reason_category_id
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__reason_category_id
+#: model_terms:ir.ui.view,arch_db:ssi_hr_recruitment.recruitment_reason_duration_view_search
+msgid "Reason Category"
+msgstr ""
+
+#. module: ssi_hr_recruitment
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__reason_duration_id
+msgid "Reason Duration"
+msgstr ""
+
+#. module: ssi_hr_recruitment
+#: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_reason_duration__reason_category_id
+msgid "Reason category this duration applies to."
+msgstr ""
+
+#. module: ssi_hr_recruitment
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_vacancy__reason
 msgid "Reason why this vacancy is needed."
 msgstr ""
@@ -1767,6 +1924,29 @@ msgstr ""
 #. module: ssi_hr_recruitment
 #: model:ir.module.category,name:ssi_hr_recruitment.recruitment_configurator_module_category
 msgid "Recruitment - Configurator"
+msgstr ""
+
+#. module: ssi_hr_recruitment
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__recruitment_duration
+msgid "Recruitment Duration (Days)"
+msgstr ""
+
+#. module: ssi_hr_recruitment
+#: model:ir.actions.act_window,name:ssi_hr_recruitment.recruitment_reason_duration_action
+#: model:ir.ui.menu,name:ssi_hr_recruitment.recruitment_reason_duration_menu
+msgid "Recruitment Durations"
+msgstr ""
+
+#. module: ssi_hr_recruitment
+#: model:ir.model,name:ssi_hr_recruitment.model_recruitment_reason_category
+#: model:res.groups,name:ssi_hr_recruitment.recruitment_reason_category_group
+msgid "Recruitment Reason Category"
+msgstr ""
+
+#. module: ssi_hr_recruitment
+#: model:ir.model,name:ssi_hr_recruitment.model_recruitment_reason_duration
+#: model:res.groups,name:ssi_hr_recruitment.recruitment_reason_duration_group
+msgid "Recruitment Reason Duration"
 msgstr ""
 
 #. module: ssi_hr_recruitment
@@ -1830,6 +2010,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience__activity_user_id
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience_mixin__activity_user_id
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__activity_user_id
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__activity_user_id
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__activity_user_id
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__activity_user_id
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__activity_user_id
@@ -2055,6 +2236,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_applicant_experience__activity_state
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_applicant_experience_mixin__activity_state
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_applicant__activity_state
+#: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_reason_category__activity_state
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_stage__activity_state
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_stage_result__activity_state
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_vacancy__activity_state
@@ -2163,6 +2345,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_applicant_experience__activity_exception_decoration
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_applicant_experience_mixin__activity_exception_decoration
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_applicant__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_reason_category__activity_exception_decoration
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_stage__activity_exception_decoration
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_stage_result__activity_exception_decoration
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_vacancy__activity_exception_decoration
@@ -2175,11 +2358,17 @@ msgid "Ukrainian / українська"
 msgstr ""
 
 #. module: ssi_hr_recruitment
+#: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_reason_duration__active
+msgid "Uncheck to archive this duration without deleting it."
+msgstr ""
+
+#. module: ssi_hr_recruitment
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_academic__message_unread
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_certification__message_unread
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience__message_unread
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience_mixin__message_unread
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__message_unread
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__message_unread
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__message_unread
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__message_unread
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__message_unread
@@ -2192,6 +2381,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience__message_unread_counter
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience_mixin__message_unread_counter
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__message_unread_counter
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__message_unread_counter
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__message_unread_counter
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__message_unread_counter
@@ -2287,6 +2477,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience__website_message_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_applicant_experience_mixin__website_message_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_applicant__website_message_ids
+#: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_reason_category__website_message_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage__website_message_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_stage_result__website_message_ids
 #: model:ir.model.fields,field_description:ssi_hr_recruitment.field_recruitment_vacancy__website_message_ids
@@ -2299,6 +2490,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_applicant_experience__website_message_ids
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_applicant_experience_mixin__website_message_ids
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_applicant__website_message_ids
+#: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_reason_category__website_message_ids
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_stage__website_message_ids
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_stage_result__website_message_ids
 #: model:ir.model.fields,help:ssi_hr_recruitment.field_recruitment_vacancy__website_message_ids
