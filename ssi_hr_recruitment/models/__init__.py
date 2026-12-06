@@ -6,6 +6,8 @@ from . import (
     experience,
     language,
     identification,
+    recruitment_reason_category,
+    recruitment_reason_duration,
     recruitment_stage_result,
     recruitment_stage,
     recruitment_applicant,

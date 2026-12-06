@@ -1,0 +1,184 @@
+scenarios:
+  - name: "Recruitment Reason Duration - Create"
+    steps:
+      - step: "Setup - create reason category and job grade"
+        action: "create"
+        model: "recruitment_reason_category"
+        save_as: "category"
+        values:
+          name: "Duration Create Category"
+          code: "RRD-C01"
+
+      - step: "Setup - create job grade"
+        action: "create"
+        model: "hr.job_grade"
+        save_as: "grade"
+        values:
+          name: "Duration Create Grade"
+          code: "RRD-G01"
+
+      - step: "Create reason duration"
+        action: "create"
+        model: "recruitment_reason_duration"
+        save_as: "duration"
+        values:
+          reason_category_id: "REC: category.id"
+          job_grade_id: "REC: grade.id"
+          duration: 14
+
+      - step: "Assert reason duration created"
+        action: "assert"
+        target: "duration"
+        asserts:
+          id:
+            type: "value"
+            operator: "is_truthy"
+          duration:
+            type: "value"
+            expected: 14
+          active:
+            type: "value"
+            expected: true
+
+  - name: "Recruitment Reason Duration - Edit and archive"
+    steps:
+      - step: "Setup - create reason category"
+        action: "create"
+        model: "recruitment_reason_category"
+        save_as: "category"
+        values:
+          name: "Duration Edit Category"
+          code: "RRD-E01"
+
+      - step: "Create generic reason duration"
+        action: "create"
+        model: "recruitment_reason_duration"
+        save_as: "duration"
+        values:
+          reason_category_id: "REC: category.id"
+          duration: 30
+
+      - step: "Write new duration and archive"
+        action: "write"
+        target: "duration"
+        values:
+          duration: 45
+          active: false
+
+      - step: "Assert reason duration updated"
+        action: "assert"
+        target: "duration"
+        asserts:
+          duration:
+            type: "value"
+            expected: 45
+          active:
+            type: "value"
+            expected: false
+
+  - name: "Recruitment Reason Duration - Delete"
+    steps:
+      - step: "Setup - create reason category"
+        action: "create"
+        model: "recruitment_reason_category"
+        save_as: "category"
+        values:
+          name: "Duration Delete Category"
+          code: "RRD-D01"
+
+      - step: "Create reason duration to delete"
+        action: "create"
+        model: "recruitment_reason_duration"
+        save_as: "duration"
+        values:
+          reason_category_id: "REC: category.id"
+          duration: 10
+
+      - step: "Delete reason duration"
+        action: "call"
+        target: "duration"
+        method: "unlink"
+
+      - step: "Verify deleted"
+        action: "search"
+        model: "recruitment_reason_duration"
+        domain:
+          - ["reason_category_id", "=", "EVAL: registry['category'].id"]
+        save_as: "result"
+        expect_count: 0
+
+  - name: "Recruitment Reason Duration - Zero duration rejected"
+    steps:
+      - step: "Setup - create reason category"
+        action: "create"
+        model: "recruitment_reason_category"
+        save_as: "category"
+        values:
+          name: "Duration Zero Category"
+          code: "RRD-Z01"
+
+      - step: "Zero duration must be rejected"
+        action: "create"
+        model: "recruitment_reason_duration"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Duration is not greater than zero"
+        values:
+          reason_category_id: "REC: category.id"
+          duration: 0
+
+  - name: "Recruitment Reason Duration - Duplicate key rejected"
+    steps:
+      - step: "Setup - create reason category"
+        action: "create"
+        model: "recruitment_reason_category"
+        save_as: "category"
+        values:
+          name: "Duration Duplicate Category"
+          code: "RRD-U01"
+
+      - step: "Setup - create job grade"
+        action: "create"
+        model: "hr.job_grade"
+        save_as: "grade"
+        values:
+          name: "Duration Duplicate Grade"
+          code: "RRD-U02"
+
+      - step: "Create first row with job grade"
+        action: "create"
+        model: "recruitment_reason_duration"
+        save_as: "duration_grade"
+        values:
+          reason_category_id: "REC: category.id"
+          job_grade_id: "REC: grade.id"
+          duration: 14
+
+      - step: "Second row with the same job grade must be rejected"
+        action: "create"
+        model: "recruitment_reason_duration"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "already exists"
+        values:
+          reason_category_id: "REC: category.id"
+          job_grade_id: "REC: grade.id"
+          duration: 20
+
+      - step: "Create first row without job grade"
+        action: "create"
+        model: "recruitment_reason_duration"
+        save_as: "duration_blank"
+        values:
+          reason_category_id: "REC: category.id"
+          duration: 30
+
+      - step: "Second row without job grade must be rejected"
+        action: "create"
+        model: "recruitment_reason_duration"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "already exists"
+        values:
+          reason_category_id: "REC: category.id"
+          duration: 40

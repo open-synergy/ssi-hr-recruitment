@@ -303,3 +303,297 @@ scenarios:
           reason:
             type: "value"
             expected: false
+
+  - name: "Recruitment Vacancy - Duration from reason and job grade (specific row)"
+    steps:
+      - step: "Setup - create job grades"
+        action: "create"
+        model: "hr.job_grade"
+        save_as: "grade1"
+        values:
+          name: "Grade One S"
+          code: "RVD-S-G1"
+
+      - step: "Setup - create second job grade"
+        action: "create"
+        model: "hr.job_grade"
+        save_as: "grade2"
+        values:
+          name: "Grade Two S"
+          code: "RVD-S-G2"
+
+      - step: "Setup - create job position with both grades"
+        action: "create"
+        model: "hr.job"
+        save_as: "job"
+        values:
+          name: "Test Job RV Duration S"
+          job_grade_ids:
+            "EVAL: [(6, 0, [registry['grade1'].id, registry['grade2'].id])]"
+
+      - step: "Setup - create reason category"
+        action: "create"
+        model: "recruitment_reason_category"
+        save_as: "category"
+        values:
+          name: "Reason S"
+          code: "RVD-S-C"
+
+      - step: "Setup - create generic duration of 30 days"
+        action: "create"
+        model: "recruitment_reason_duration"
+        save_as: "duration_generic"
+        values:
+          reason_category_id: "REC: category.id"
+          duration: 30
+
+      - step: "Setup - create grade one duration of 14 days"
+        action: "create"
+        model: "recruitment_reason_duration"
+        save_as: "duration_grade1"
+        values:
+          reason_category_id: "REC: category.id"
+          job_grade_id: "REC: grade1.id"
+          duration: 14
+
+      - step: "Create vacancy for grade one"
+        action: "create"
+        model: "recruitment_vacancy"
+        save_as: "vacancy"
+        as_user: "base.user_admin"
+        values:
+          job_id: "REC: job.id"
+          job_grade_id: "REC: grade1.id"
+          reason_category_id: "REC: category.id"
+          applicant_number: 1
+          date_start: 2025-01-01
+          date_end: 2025-12-31
+
+      - step: "Assert specific duration and expected join date"
+        action: "assert"
+        target: "vacancy"
+        asserts:
+          reason_duration_id:
+            type: "m2o"
+            expected: "REC: duration_grade1"
+          recruitment_duration:
+            type: "value"
+            expected: 14
+          expected_join_date:
+            type: "value"
+            expected: "EVAL: datetime(2025, 1, 15).date()"
+
+      - step: "Write manual expected join date"
+        action: "write"
+        target: "vacancy"
+        as_user: "base.user_admin"
+        values:
+          expected_join_date: 2025-03-01
+
+      - step: "Assert manual expected join date is kept"
+        action: "assert"
+        target: "vacancy"
+        asserts:
+          expected_join_date:
+            type: "value"
+            expected: "EVAL: datetime(2025, 3, 1).date()"
+          recruitment_duration:
+            type: "value"
+            expected: 14
+
+  - name: "Recruitment Vacancy - Duration from reason and job grade (generic row)"
+    steps:
+      - step: "Setup - create job grades"
+        action: "create"
+        model: "hr.job_grade"
+        save_as: "grade1"
+        values:
+          name: "Grade One G"
+          code: "RVD-G-G1"
+
+      - step: "Setup - create second job grade"
+        action: "create"
+        model: "hr.job_grade"
+        save_as: "grade2"
+        values:
+          name: "Grade Two G"
+          code: "RVD-G-G2"
+
+      - step: "Setup - create job position with both grades"
+        action: "create"
+        model: "hr.job"
+        save_as: "job"
+        values:
+          name: "Test Job RV Duration G"
+          job_grade_ids:
+            "EVAL: [(6, 0, [registry['grade1'].id, registry['grade2'].id])]"
+
+      - step: "Setup - create reason category"
+        action: "create"
+        model: "recruitment_reason_category"
+        save_as: "category"
+        values:
+          name: "Reason G"
+          code: "RVD-G-C"
+
+      - step: "Setup - create generic duration of 30 days"
+        action: "create"
+        model: "recruitment_reason_duration"
+        save_as: "duration_generic"
+        values:
+          reason_category_id: "REC: category.id"
+          duration: 30
+
+      - step: "Setup - create grade one duration of 14 days"
+        action: "create"
+        model: "recruitment_reason_duration"
+        save_as: "duration_grade1"
+        values:
+          reason_category_id: "REC: category.id"
+          job_grade_id: "REC: grade1.id"
+          duration: 14
+
+      - step: "Create vacancy for grade two"
+        action: "create"
+        model: "recruitment_vacancy"
+        save_as: "vacancy"
+        as_user: "base.user_admin"
+        values:
+          job_id: "REC: job.id"
+          job_grade_id: "REC: grade2.id"
+          reason_category_id: "REC: category.id"
+          applicant_number: 1
+          date_start: 2025-01-01
+          date_end: 2025-12-31
+
+      - step: "Assert generic duration is used"
+        action: "assert"
+        target: "vacancy"
+        asserts:
+          reason_duration_id:
+            type: "m2o"
+            expected: "REC: duration_generic"
+          recruitment_duration:
+            type: "value"
+            expected: 30
+          expected_join_date:
+            type: "value"
+            expected: "EVAL: datetime(2025, 1, 31).date()"
+
+      - step: "Create vacancy without reason category"
+        action: "create"
+        model: "recruitment_vacancy"
+        save_as: "vacancy_no_reason"
+        as_user: "base.user_admin"
+        values:
+          job_id: "REC: job.id"
+          job_grade_id: "REC: grade1.id"
+          applicant_number: 1
+          date_start: 2025-01-01
+          date_end: 2025-12-31
+
+      - step: "Assert no duration and no expected join date"
+        action: "assert"
+        target: "vacancy_no_reason"
+        asserts:
+          reason_duration_id:
+            type: "value"
+            operator: "is_falsy"
+          recruitment_duration:
+            type: "value"
+            expected: 0
+          expected_join_date:
+            type: "value"
+            expected: false
+
+  - name: "Recruitment Vacancy - Duration frozen outside draft"
+    steps:
+      - step: "Setup - create job grades"
+        action: "create"
+        model: "hr.job_grade"
+        save_as: "grade1"
+        values:
+          name: "Grade One F"
+          code: "RVD-F-G1"
+
+      - step: "Setup - create second job grade"
+        action: "create"
+        model: "hr.job_grade"
+        save_as: "grade2"
+        values:
+          name: "Grade Two F"
+          code: "RVD-F-G2"
+
+      - step: "Setup - create job position with both grades"
+        action: "create"
+        model: "hr.job"
+        save_as: "job"
+        values:
+          name: "Test Job RV Duration F"
+          job_grade_ids:
+            "EVAL: [(6, 0, [registry['grade1'].id, registry['grade2'].id])]"
+
+      - step: "Setup - create reason category"
+        action: "create"
+        model: "recruitment_reason_category"
+        save_as: "category"
+        values:
+          name: "Reason F"
+          code: "RVD-F-C"
+
+      - step: "Setup - create generic duration of 30 days"
+        action: "create"
+        model: "recruitment_reason_duration"
+        save_as: "duration_generic"
+        values:
+          reason_category_id: "REC: category.id"
+          duration: 30
+
+      - step: "Setup - create grade one duration of 14 days"
+        action: "create"
+        model: "recruitment_reason_duration"
+        save_as: "duration_grade1"
+        values:
+          reason_category_id: "REC: category.id"
+          job_grade_id: "REC: grade1.id"
+          duration: 14
+
+      - step: "Create vacancy for grade one"
+        action: "create"
+        model: "recruitment_vacancy"
+        save_as: "vacancy"
+        as_user: "base.user_admin"
+        values:
+          job_id: "REC: job.id"
+          job_grade_id: "REC: grade1.id"
+          reason_category_id: "REC: category.id"
+          applicant_number: 1
+          date_start: 2025-01-01
+          date_end: 2025-12-31
+
+      - step: "Confirm vacancy"
+        action: "call"
+        target: "vacancy"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Change the master duration"
+        action: "write"
+        target: "duration_grade1"
+        values:
+          duration: 60
+
+      - step: "Assert vacancy values are unchanged"
+        action: "assert"
+        target: "vacancy"
+        asserts:
+          recruitment_duration:
+            type: "value"
+            expected: 14
+          expected_join_date:
+            type: "value"
+            expected: "EVAL: datetime(2025, 1, 15).date()"

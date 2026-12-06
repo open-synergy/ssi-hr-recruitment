@@ -1,0 +1,76 @@
+scenarios:
+  - name: "Recruitment Reason Category - Create"
+    steps:
+      - step: "Create reason category"
+        action: "create"
+        model: "recruitment_reason_category"
+        save_as: "category"
+        values:
+          name: "Replacement Create"
+          code: "RRC-C01"
+          note: "Replacement of a resigned employee"
+
+      - step: "Assert reason category created"
+        action: "assert"
+        target: "category"
+        asserts:
+          id:
+            type: "value"
+            operator: "is_truthy"
+          name:
+            type: "value"
+            expected: "Replacement Create"
+          active:
+            type: "value"
+            expected: true
+
+  - name: "Recruitment Reason Category - Edit and archive"
+    steps:
+      - step: "Create reason category"
+        action: "create"
+        model: "recruitment_reason_category"
+        save_as: "category"
+        values:
+          name: "Expansion Edit"
+          code: "RRC-E01"
+
+      - step: "Write new name and archive"
+        action: "write"
+        target: "category"
+        values:
+          name: "Expansion Edited"
+          active: false
+
+      - step: "Assert reason category updated"
+        action: "assert"
+        target: "category"
+        asserts:
+          name:
+            type: "value"
+            expected: "Expansion Edited"
+          active:
+            type: "value"
+            expected: false
+
+  - name: "Recruitment Reason Category - Delete"
+    steps:
+      - step: "Create reason category to delete"
+        action: "create"
+        model: "recruitment_reason_category"
+        save_as: "category"
+        values:
+          name: "Category To Delete"
+          code: "RRC-D01"
+
+      - step: "Delete reason category"
+        action: "call"
+        target: "category"
+        method: "unlink"
+
+      - step: "Verify deleted"
+        action: "search"
+        model: "recruitment_reason_category"
+        domain:
+          - ["code", "=", "RRC-D01"]
+        save_as: "result"
+        expect_count: 0
