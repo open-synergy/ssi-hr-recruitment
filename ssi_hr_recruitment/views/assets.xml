@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2025 OpenSynergy Indonesia
+     Copyright 2025 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <template
+        id="assets_tests"
+        name="ssi_hr_recruitment assets tests"
+        inherit_id="web.assets_tests"
+    >
+        <xpath expr="." position="inside">
+            <script
+                type="text/javascript"
+                src="/ssi_hr_recruitment/static/tests/tours/recruitment_reason_category_create_tour.js"
+            />
+            <script
+                type="text/javascript"
+                src="/ssi_hr_recruitment/static/tests/tours/recruitment_reason_category_edit_tour.js"
+            />
+            <script
+                type="text/javascript"
+                src="/ssi_hr_recruitment/static/tests/tours/recruitment_reason_category_delete_tour.js"
+            />
+            <script
+                type="text/javascript"
+                src="/ssi_hr_recruitment/static/tests/tours/recruitment_reason_duration_create_tour.js"
+            />
+            <script
+                type="text/javascript"
+                src="/ssi_hr_recruitment/static/tests/tours/recruitment_reason_duration_edit_tour.js"
+            />
+            <script
+                type="text/javascript"
+                src="/ssi_hr_recruitment/static/tests/tours/recruitment_reason_duration_delete_tour.js"
+            />
+            <script
+                type="text/javascript"
+                src="/ssi_hr_recruitment/static/tests/tours/recruitment_vacancy_create_tour.js"
+            />
+            <script
+                type="text/javascript"
+                src="/ssi_hr_recruitment/static/tests/tours/recruitment_vacancy_edit_tour.js"
+            />
+            <script
+                type="text/javascript"
+                src="/ssi_hr_recruitment/static/tests/tours/recruitment_vacancy_delete_tour.js"
+            />
+            <script
+                type="text/javascript"
+                src="/ssi_hr_recruitment/static/tests/tours/recruitment_vacancy_confirm_tour.js"
+            />
+            <script
+                type="text/javascript"
+                src="/ssi_hr_recruitment/static/tests/tours/recruitment_vacancy_approve_tour.js"
+            />
+            <script
+                type="text/javascript"
+                src="/ssi_hr_recruitment/static/tests/tours/recruitment_vacancy_reject_tour.js"
+            />
+            <script
+                type="text/javascript"
+                src="/ssi_hr_recruitment/static/tests/tours/recruitment_vacancy_finish_tour.js"
+            />
+            <script
+                type="text/javascript"
+                src="/ssi_hr_recruitment/static/tests/tours/recruitment_vacancy_cancel_tour.js"
+            />
+            <script
+                type="text/javascript"
+                src="/ssi_hr_recruitment/static/tests/tours/recruitment_vacancy_restart_tour.js"
+            />
+        </xpath>
+    </template>
+</odoo>

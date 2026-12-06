@@ -2,6 +2,8 @@
 # Copyright 2025 PT. Simetri Sinergi Indonesia
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
+from datetime import timedelta
+
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
@@ -109,10 +111,133 @@ class RecruitmentVacancy(models.Model):
         help="Number of new employees you expected to recruit.",
     )
 
+    job_grade_id = fields.Many2one(
+        string="Job Grade",
+        comodel_name="hr.job_grade",
+        readonly=True,
+        states={"draft": [("readonly", False)]},
+        help="Job grade of the vacancy. Used to pick the recruitment duration.",
+    )
+
+    allowed_job_grade_ids = fields.Many2many(
+        string="Allowed Job Grades",
+        comodel_name="hr.job_grade",
+        related="job_id.job_grade_ids",
+        compute_sudo=True,
+        help="Job grades of the selected job position.",
+    )
+
+    reason_category_id = fields.Many2one(
+        string="Reason Category",
+        comodel_name="recruitment_reason_category",
+        readonly=True,
+        states={"draft": [("readonly", False)]},
+        help="Category of the reason why this vacancy is needed.",
+    )
+
+    def _get_reason_duration_criteria(self):
+        """Return the domain used to pick the recruitment duration.
+
+        Derived modules extend the domain with ``super() + [...]``.
+
+        :return: search domain on ``recruitment_reason_duration``
+        :rtype: list
+        """
+        self.ensure_one()
+        job_grade_ids = [False]
+        if self.job_grade_id:
+            job_grade_ids.append(self.job_grade_id.id)
+        return [
+            ("reason_category_id", "=", self.reason_category_id.id),
+            ("job_grade_id", "in", job_grade_ids),
+        ]
+
+    @api.depends(
+        "reason_category_id",
+        "job_grade_id",
+        "state",
+    )
+    def _compute_reason_duration_id(self):
+        """Pick the duration row matching the reason and job grade.
+
+        A row with a job grade wins over the generic one. The value is
+        frozen once the vacancy leaves the draft state.
+        """
+        obj = self.env["recruitment_reason_duration"]
+        for record in self:
+            result = record.reason_duration_id
+            if record.state == "draft":
+                result = obj
+                if record.reason_category_id:
+                    criteria = record._get_reason_duration_criteria()
+                    durations = obj.search(criteria)
+                    specific = durations.filtered(lambda x: x.job_grade_id)
+                    result = (specific or durations)[:1]
+            record.reason_duration_id = result
+
+    reason_duration_id = fields.Many2one(
+        string="Reason Duration",
+        comodel_name="recruitment_reason_duration",
+        compute="_compute_reason_duration_id",
+        store=True,
+        readonly=True,
+        compute_sudo=True,
+        help="Duration row matching the reason category and job grade.",
+    )
+
+    @api.depends(
+        "reason_duration_id.duration",
+        "state",
+    )
+    def _compute_recruitment_duration(self):
+        """Take the recruitment duration from the matching duration row.
+
+        The value is frozen once the vacancy leaves the draft state.
+        """
+        for record in self:
+            result = record.recruitment_duration
+            if record.state == "draft":
+                result = record.reason_duration_id.duration or 0
+            record.recruitment_duration = result
+
+    recruitment_duration = fields.Integer(
+        string="Recruitment Duration (Days)",
+        compute="_compute_recruitment_duration",
+        store=True,
+        readonly=True,
+        compute_sudo=True,
+        help="Number of days needed to recruit, taken from the master.",
+    )
+
+    @api.depends(
+        "reason_duration_id",
+        "recruitment_duration",
+        "date_start",
+        "state",
+    )
+    def _compute_expected_join_date(self):
+        """Fill the expected join date from the start date and duration.
+
+        The existing value is kept when no duration row matches, and
+        frozen once the vacancy leaves the draft state.
+        """
+        for record in self:
+            result = record.expected_join_date
+            if (
+                record.state == "draft"
+                and record.reason_duration_id
+                and record.date_start
+            ):
+                result = record.date_start + timedelta(days=record.recruitment_duration)
+            record.expected_join_date = result
+
     expected_join_date = fields.Date(
         string="Expected Join Date",
         help="Date on which the new employees are expected to join.",
-        readonly=True,
+        compute="_compute_expected_join_date",
+        store=True,
+        readonly=False,
+        compute_sudo=True,
         states={"draft": [("readonly", False)]},
     )
 

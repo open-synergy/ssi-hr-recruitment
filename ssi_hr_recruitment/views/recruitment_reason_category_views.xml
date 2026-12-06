@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2025 OpenSynergy Indonesia
+     Copyright 2025 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="recruitment_reason_category_view_search" model="ir.ui.view">
+    <field name="name">recruitment_reason_category - search</field>
+    <field name="model">recruitment_reason_category</field>
+    <field
+            name="inherit_id"
+            ref="ssi_master_data_mixin.mixin_master_data_view_search"
+        />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data />
+    </field>
+</record>
+
+<record id="recruitment_reason_category_view_tree" model="ir.ui.view">
+    <field name="name">recruitment_reason_category - tree</field>
+    <field name="model">recruitment_reason_category</field>
+    <field name="inherit_id" ref="ssi_master_data_mixin.mixin_master_data_view_tree" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data />
+    </field>
+</record>
+
+<record id="recruitment_reason_category_view_form" model="ir.ui.view">
+    <field name="name">recruitment_reason_category - form</field>
+    <field name="model">recruitment_reason_category</field>
+    <field name="inherit_id" ref="ssi_master_data_mixin.mixin_master_data_view_form" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data />
+    </field>
+</record>
+
+<record id="recruitment_reason_category_action" model="ir.actions.act_window">
+    <field name="name">Reason Categories</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">recruitment_reason_category</field>
+    <field name="view_mode">tree,form</field>
+</record>
+
+<menuitem
+        id="recruitment_reason_category_menu"
+        name="Reason Categories"
+        parent="recruitment_configuration_menu"
+        action="recruitment_reason_category_action"
+        groups="recruitment_reason_category_group"
+        sequence="40"
+    />
+</odoo>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2025 OpenSynergy Indonesia
+     Copyright 2025 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="recruitment_reason_duration_view_search" model="ir.ui.view">
+    <field name="name">recruitment_reason_duration - search</field>
+    <field name="model">recruitment_reason_duration</field>
+    <field name="arch" type="xml">
+        <search>
+            <field name="reason_category_id" />
+            <field name="job_grade_id" />
+            <filter
+                    name="inactive"
+                    string="Archived"
+                    domain="[('active', '=', False)]"
+                />
+            <group name="group_by" string="Group By">
+                <filter
+                        name="grp_reason_category"
+                        string="Reason Category"
+                        context="{'group_by':'reason_category_id'}"
+                    />
+                <filter
+                        name="grp_job_grade"
+                        string="Job Grade"
+                        context="{'group_by':'job_grade_id'}"
+                    />
+            </group>
+        </search>
+    </field>
+</record>
+
+<record id="recruitment_reason_duration_view_tree" model="ir.ui.view">
+    <field name="name">recruitment_reason_duration - tree</field>
+    <field name="model">recruitment_reason_duration</field>
+    <field name="arch" type="xml">
+        <tree>
+            <field name="reason_category_id" />
+            <field name="job_grade_id" />
+            <field name="duration" />
+        </tree>
+    </field>
+</record>
+
+<record id="recruitment_reason_duration_view_form" model="ir.ui.view">
+    <field name="name">recruitment_reason_duration - form</field>
+    <field name="model">recruitment_reason_duration</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+                <group name="group_1" colspan="4" col="2">
+                    <field
+                            name="reason_category_id"
+                            options='{"no_open": True, "no_create": True}'
+                        />
+                    <field
+                            name="job_grade_id"
+                            options='{"no_open": True, "no_create": True}'
+                        />
+                    <field name="duration" />
+                    <field name="active" widget="boolean_toggle" />
+                </group>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+<record id="recruitment_reason_duration_action" model="ir.actions.act_window">
+    <field name="name">Recruitment Durations</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">recruitment_reason_duration</field>
+    <field name="view_mode">tree,form</field>
+</record>
+
+<menuitem
+        id="recruitment_reason_duration_menu"
+        name="Recruitment Durations"
+        parent="recruitment_configuration_menu"
+        action="recruitment_reason_duration_action"
+        groups="recruitment_reason_duration_group"
+        sequence="45"
+    />
+</odoo>

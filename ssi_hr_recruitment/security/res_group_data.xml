@@ -22,6 +22,24 @@
         />
 </record>
 
+<record id="recruitment_reason_category_group" model="res.groups">
+    <field name="name">Recruitment Reason Category</field>
+    <field name="category_id" ref="recruitment_configurator_module_category" />
+    <field
+            name="users"
+            eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"
+        />
+</record>
+
+<record id="recruitment_reason_duration_group" model="res.groups">
+    <field name="name">Recruitment Reason Duration</field>
+    <field name="category_id" ref="recruitment_configurator_module_category" />
+    <field
+            name="users"
+            eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"
+        />
+</record>
+
 <!-- Workflow -->
 <!-- APPLICANT -->
 <record id="recruitment_applicant_viewer_group" model="res.groups">

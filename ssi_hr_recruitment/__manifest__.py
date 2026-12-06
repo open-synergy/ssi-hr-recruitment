@@ -26,6 +26,7 @@
         "ssi_duration_mixin",
         "ssi_state_change_history_mixin",
         "base_automation",
+        "web_tour",
     ],
     "data": [
         "menu.xml",
@@ -42,9 +43,12 @@
         "data/policy/recruitment_vacancy_policy_template_data.xml",
         "data/automation/ir_actions_server_data.xml",
         "data/automation/base_automation_data.xml",
+        "views/recruitment_reason_category_views.xml",
+        "views/recruitment_reason_duration_views.xml",
         "views/recruitment_stage_views.xml",
         "views/recruitment_stage_result_views.xml",
         "views/recruitment_applicant_views.xml",
         "views/recruitment_vacancy_views.xml",
+        "views/assets.xml",
     ],
 }

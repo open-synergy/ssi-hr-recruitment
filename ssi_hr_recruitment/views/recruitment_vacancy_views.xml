@@ -49,6 +49,7 @@
     <field name="arch" type="xml">
         <data>
             <xpath expr="//field[@name='company_id']" position="after">
+                <field name="job_id" />
                 <field name="date_start" string="Start Date" />
                 <field name="date_end" string="End date" />
             </xpath>
@@ -65,12 +66,26 @@
         <data>
             <xpath expr="//field[@name='user_id']" position="after">
                 <field name="job_id" options='{"no_open": True, "no_create": True}' />
+                <field name="allowed_job_grade_ids" invisible="1" />
+                <field
+                        name="job_grade_id"
+                        domain="[('id', 'in', allowed_job_grade_ids)]"
+                        options='{"no_open": True, "no_create": True}'
+                    />
                 <field name="applicant_number" />
-                <field name="expected_join_date" />
             </xpath>
             <xpath expr="//group[@name='header_right']" position="inside">
                 <field name="date_start" />
                 <field name="date_end" />
+                <field
+                        name="reason_category_id"
+                        options='{"no_open": True, "no_create": True}'
+                    />
+                <field name="recruitment_duration" />
+                <field
+                        name="expected_join_date"
+                        attrs="{'readonly': [('state', '!=', 'draft')]}"
+                    />
             </xpath>
             <xpath expr="//page[1]" position="before">
                 <page name="page_applicant" string="Applicants">

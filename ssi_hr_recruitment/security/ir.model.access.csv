@@ -3,6 +3,10 @@ access_recruitment_stage_configurator,recruitment_stage - configurator,model_rec
 access_recruitment_stage_all,recruitment_stage - all,model_recruitment_stage,,1,0,0,0
 access_recruitment_stage_result_configurator,recruitment_stage_result - configurator,model_recruitment_stage_result,recruitment_stage_result_group,1,1,1,1
 access_recruitment_stage_result_all,recruitment_stage_result - all,model_recruitment_stage_result,,1,0,0,0
+access_recruitment_reason_category_configurator,recruitment_reason_category - configurator,model_recruitment_reason_category,recruitment_reason_category_group,1,1,1,1
+access_recruitment_reason_category_all,recruitment_reason_category - all,model_recruitment_reason_category,,1,0,0,0
+access_recruitment_reason_duration_configurator,recruitment_reason_duration - configurator,model_recruitment_reason_duration,recruitment_reason_duration_group,1,1,1,1
+access_recruitment_reason_duration_all,recruitment_reason_duration - all,model_recruitment_reason_duration,,1,0,0,0
 access_recruitment_vacancy_all,recruitment_vacancy - all,model_recruitment_vacancy,,1,0,0,0
 access_recruitment_vacancy_viewer,recruitment_vacancy - viewer,model_recruitment_vacancy,recruitment_vacancy_viewer_group,1,0,0,0
 access_recruitment_vacancy_user,recruitment_vacancy - user,model_recruitment_vacancy,recruitment_vacancy_user_group,1,1,1,1
