@@ -74,6 +74,12 @@ odoo.define("ssi_hr_recruitment.recruitment_vacancy_create_tour", function (requ
                 in_modal: false,
             },
             {
+                content: "Fill in Expected New Employees",
+                trigger: ".o_field_widget[name='applicant_number']",
+                extra_trigger: ".o_form_view.o_form_editable",
+                run: "text 1",
+            },
+            {
                 content: "Fill in Date Start",
                 trigger: ".o_field_widget[name='date_start'] input",
                 extra_trigger: ".o_form_view.o_form_editable",
