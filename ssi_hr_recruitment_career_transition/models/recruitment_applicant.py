@@ -32,6 +32,13 @@ class RecruitmentApplicant(models.Model):
         return result
 
     def _prepare_career_transition_data(self, employee_id):
+        """Prepare values of the join career transition.
+
+        :param employee_id: Employee record to be joined.
+        :return: Values to create the career transition.
+        :rtype: dict
+        :raises ValidationError: If the company has no join type.
+        """
         self.ensure_one()
         data = {}
         join_type_id = self._get_join_type_id()
@@ -42,11 +49,21 @@ class RecruitmentApplicant(models.Model):
                 "effective_date": datetime.now().strftime("%Y-%m-%d"),
             }
         else:
-            error_message = _("Join Transition Type not define on company")
+            error_message = _(
+                "Context: Recruit applicant\n"
+                "Database ID: %s\n"
+                "Problem: Join Transition Type is not defined on the company\n"
+                "Solution: Set Join Transition Type on the company form"
+            ) % (self.id,)
             raise ValidationError(error_message)
         return data
 
     def action_recruit(self):
+        """Recruit the applicant and create the join career transition.
+
+        :return: Result of the parent recruit action.
+        :raises ValidationError: If the career transition fails.
+        """
         _super = super(RecruitmentApplicant, self)
         res = _super.action_recruit()
         obj_career_transition = self.env["employee_career_transition"]
@@ -59,14 +76,11 @@ class RecruitmentApplicant(models.Model):
                 career_transition_id.with_context(ctx).action_done()
             except Exception as e:
                 error_message = _(
-                    """
-                Context: Creating a new data
-                Model: employee_career_transition
-                Problem: %s
-                Solution: Please contact administrator
-                """
-                    % (e)
-                )
+                    "Context: Recruit applicant\n"
+                    "Database ID: %s\n"
+                    "Problem: Failed to create join career transition: %s\n"
+                    "Solution: Please contact administrator"
+                ) % (record.id, e)
                 raise ValidationError(error_message)
             record.write({"join_transition_id": career_transition_id.id})
         return res
