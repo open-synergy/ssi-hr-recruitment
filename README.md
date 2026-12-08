@@ -19,7 +19,7 @@ Available addons
 addon | version | maintainers | summary
 --- | --- | --- | ---
 [ssi_hr_recruitment](ssi_hr_recruitment/) | 14.0.1.4.1 |  | HR - Recruitment
-[ssi_hr_recruitment_career_transition](ssi_hr_recruitment_career_transition/) | 14.0.1.1.1 |  | HR - Recruitment + Career Transition
+[ssi_hr_recruitment_career_transition](ssi_hr_recruitment_career_transition/) | 14.0.1.1.2 |  | HR - Recruitment + Career Transition
 [ssi_hr_recruitment_career_transition_operating_unit](ssi_hr_recruitment_career_transition_operating_unit/) | 14.0.1.0.1 |  | HR - Recruitment + Career Transition + Operating Unit
 [ssi_hr_recruitment_operating_unit](ssi_hr_recruitment_operating_unit/) | 14.0.1.0.1 |  | HR - Recruitment + Operating Unit
 
