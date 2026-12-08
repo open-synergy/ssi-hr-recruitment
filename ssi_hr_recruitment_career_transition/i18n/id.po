@@ -18,19 +18,15 @@ msgstr ""
 #: code:addons/ssi_hr_recruitment_career_transition/models/recruitment_applicant.py:0
 #, python-format
 msgid ""
-"\n"
-"                Context: Creating a new data\n"
-"                Model: employee_career_transition\n"
-"                Problem: %s\n"
-"                Solution: Please contact administrator\n"
-"                "
+"Context: Recruit applicant\n"
+"Database ID: %s\n"
+"Problem: Failed to create join career transition: %s\n"
+"Solution: Please contact administrator"
 msgstr ""
-"\n"
-"                Konteks: Membuat data baru\n"
-"                Model: employee_career_transition\n"
-"                Masalah: %s\n"
-"                Solusi: Silakan hubungi administrator\n"
-"                "
+"Konteks: Merekrut pelamar\n"
+"ID Basis Data: %s\n"
+"Masalah: Gagal membuat transisi karier bergabung: %s\n"
+"Solusi: Silakan hubungi administrator"
 
 #. module: ssi_hr_recruitment_career_transition
 #: model:ir.model,name:ssi_hr_recruitment_career_transition.model_recruitment_applicant
@@ -55,8 +51,16 @@ msgstr "Transisi Bergabung"
 #. module: ssi_hr_recruitment_career_transition
 #: code:addons/ssi_hr_recruitment_career_transition/models/recruitment_applicant.py:0
 #, python-format
-msgid "Join Transition Type not define on company"
-msgstr "Tipe Transisi Bergabung belum didefinisikan pada perusahaan"
+msgid ""
+"Context: Recruit applicant\n"
+"Database ID: %s\n"
+"Problem: Join Transition Type is not defined on the company\n"
+"Solution: Set Join Transition Type on the company form"
+msgstr ""
+"Konteks: Merekrut pelamar\n"
+"ID Basis Data: %s\n"
+"Masalah: Tipe Transisi Bergabung belum didefinisikan pada perusahaan\n"
+"Solusi: Atur Tipe Transisi Bergabung pada form perusahaan"
 
 #. module: ssi_hr_recruitment_career_transition
 #: model:ir.model.fields,field_description:ssi_hr_recruitment_career_transition.field_recruitment_applicant____last_update
