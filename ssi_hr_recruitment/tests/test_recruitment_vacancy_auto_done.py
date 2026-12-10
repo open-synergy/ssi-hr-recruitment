@@ -16,5 +16,7 @@ class TestRecruitmentVacancyAutoDone(YamlTransactionCase):
 
         The scenarios check that the vacancy is closed by the automation
         once all expected applicants are recruited, and stays open before.
+        They also check that a vacancy with a zero target is never closed
+        automatically, whether created or edited that way.
         """
         self.run_yaml_scenario("test_data_recruitment_vacancy_auto_done.yaml")

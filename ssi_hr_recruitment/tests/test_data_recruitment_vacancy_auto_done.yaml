@@ -210,3 +210,105 @@ scenarios:
           state:
             type: "value"
             expected: "open"
+
+  - name: "Recruitment Vacancy - Zero target on create never auto done"
+    steps:
+      - step: "Setup - create job position"
+        action: "create"
+        model: "hr.job"
+        save_as: "job"
+        values:
+          name: "Test Job Zero Create"
+
+      - step: "Create vacancy in draft"
+        action: "create"
+        model: "recruitment_vacancy"
+        save_as: "vacancy"
+        as_user: "base.user_admin"
+        values:
+          job_id: "EVAL: registry['job'].id"
+          applicant_number: 0
+          date_start: 2025-01-01
+          date_end: 2025-12-31
+
+      - step: "Assert vacancy is not closed by the automation"
+        action: "assert"
+        target: "vacancy"
+        refresh: true
+        asserts:
+          all_recruited:
+            type: "value"
+            expected: false
+          state:
+            type: "value"
+            expected: "draft"
+
+  - name: "Recruitment Vacancy - Missing target on create never auto done"
+    steps:
+      - step: "Setup - create job position"
+        action: "create"
+        model: "hr.job"
+        save_as: "job"
+        values:
+          name: "Test Job No Target"
+
+      - step: "Create vacancy in draft"
+        action: "create"
+        model: "recruitment_vacancy"
+        save_as: "vacancy"
+        as_user: "base.user_admin"
+        values:
+          job_id: "EVAL: registry['job'].id"
+          date_start: 2025-01-01
+          date_end: 2025-12-31
+
+      - step: "Assert vacancy is not closed by the automation"
+        action: "assert"
+        target: "vacancy"
+        refresh: true
+        asserts:
+          all_recruited:
+            type: "value"
+            expected: false
+          state:
+            type: "value"
+            expected: "draft"
+
+  - name: "Recruitment Vacancy - Zero target on write never auto done"
+    steps:
+      - step: "Setup - create job position"
+        action: "create"
+        model: "hr.job"
+        save_as: "job"
+        values:
+          name: "Test Job Zero Write"
+
+      - step: "Create vacancy in draft"
+        action: "create"
+        model: "recruitment_vacancy"
+        save_as: "vacancy"
+        as_user: "base.user_admin"
+        values:
+          job_id: "EVAL: registry['job'].id"
+          applicant_number: 2
+          date_start: 2025-01-01
+          date_end: 2025-12-31
+
+      - step: "Write target down to zero"
+        action: "write"
+        target: "vacancy"
+        as_user: "base.user_admin"
+        values:
+          applicant_number: 0
+
+      - step: "Assert vacancy is not closed by the automation"
+        action: "assert"
+        target: "vacancy"
+        refresh: true
+        asserts:
+          all_recruited:
+            type: "value"
+            expected: false
+          state:
+            type: "value"
+            expected: "draft"
