@@ -309,13 +309,19 @@ Solution: Set expected join date on or after start date
         ``applicant_recruited`` of the same record, which could still hold
         its previous value at that moment.
 
+        A vacancy without a positive target is never flagged, so that a
+        target of zero cannot trigger the automatic close.
+
         :return: nothing; assigns ``applicant_recruited`` and
             ``all_recruited``
         """
         for record in self:
             recruited = record.applicant_ids.filtered(lambda x: x.state == "recruited")
             total_recruited = len(recruited)
-            result = record.applicant_number == total_recruited
+            result = (
+                record.applicant_number > 0
+                and total_recruited >= record.applicant_number
+            )
             record.applicant_recruited = total_recruited
             record.all_recruited = result
 
