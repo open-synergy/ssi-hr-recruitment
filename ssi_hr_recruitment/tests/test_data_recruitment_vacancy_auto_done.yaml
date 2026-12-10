@@ -1,3 +1,8 @@
+# Note: the recruited state is written directly instead of calling
+# action_recruit. In the shared CI database the glue module
+# ssi_hr_recruitment_career_transition overrides action_recruit and
+# requires a company setting that does not exist in this module.
+# The vacancy compute depends on applicant_ids.state only.
 options:
   auto_refresh: true
 
@@ -73,23 +78,12 @@ scenarios:
             type: "value"
             expected: "open"
 
-      - step: "Mark applicant One as done"
-        action: "call"
+      - step:
+          "Mark applicant One as recruited (state written directly, see header note)"
+        action: "write"
         target: "applicant"
-        method: "action_done"
-        as_user: "base.user_admin"
-        context:
-          bypass_policy_check: true
-        asserts:
-          state:
-            type: "value"
-            expected: "done"
-
-      - step: "Recruit applicant One"
-        action: "call"
-        target: "applicant"
-        method: "action_recruit"
-        as_user: "base.user_admin"
+        values:
+          state: "recruited"
         asserts:
           state:
             type: "value"
@@ -181,23 +175,11 @@ scenarios:
             type: "value"
             expected: "open"
 
-      - step: "Mark applicant A as done"
-        action: "call"
+      - step: "Mark applicant A as recruited (state written directly, see header note)"
+        action: "write"
         target: "applicant_a"
-        method: "action_done"
-        as_user: "base.user_admin"
-        context:
-          bypass_policy_check: true
-        asserts:
-          state:
-            type: "value"
-            expected: "done"
-
-      - step: "Recruit applicant A"
-        action: "call"
-        target: "applicant_a"
-        method: "action_recruit"
-        as_user: "base.user_admin"
+        values:
+          state: "recruited"
         asserts:
           state:
             type: "value"
