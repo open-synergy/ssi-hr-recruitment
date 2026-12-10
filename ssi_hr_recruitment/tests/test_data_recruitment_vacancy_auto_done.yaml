@@ -1,0 +1,230 @@
+options:
+  auto_refresh: true
+
+scenarios:
+  - name: "Recruitment Vacancy - Auto done when all applicants recruited"
+    steps:
+      - step: "Setup - create job position"
+        action: "create"
+        model: "hr.job"
+        save_as: "job"
+        values:
+          name: "Test Job Auto Done 1"
+
+      - step: "Setup - create vacancy in draft"
+        action: "create"
+        model: "recruitment_vacancy"
+        save_as: "vacancy"
+        as_user: "base.user_admin"
+        values:
+          job_id: "EVAL: registry['job'].id"
+          applicant_number: 1
+          date_start: 2025-01-01
+          date_end: 2025-12-31
+
+      - step: "Setup - confirm vacancy"
+        action: "call"
+        target: "vacancy"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Setup - approve vacancy to open"
+        action: "call"
+        target: "vacancy"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Create applicant One"
+        action: "create"
+        model: "recruitment_applicant"
+        save_as: "applicant"
+        as_user: "base.user_admin"
+        values:
+          applicant_name: "Test Auto Done One"
+          job_id: "EVAL: registry['job'].id"
+          vacancy_id: "EVAL: registry['vacancy'].id"
+          date: 2025-01-15
+
+      - step: "Confirm applicant One"
+        action: "call"
+        target: "applicant"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve applicant One to open"
+        action: "call"
+        target: "applicant"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Mark applicant One as done"
+        action: "call"
+        target: "applicant"
+        method: "action_done"
+        as_user: "base.user_admin"
+        context:
+          bypass_policy_check: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+      - step: "Recruit applicant One"
+        action: "call"
+        target: "applicant"
+        method: "action_recruit"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "recruited"
+
+      - step: "Assert vacancy closed by automation, not by a manual call"
+        action: "assert"
+        target: "vacancy"
+        refresh: true
+        asserts:
+          applicant_recruited:
+            type: "value"
+            expected: 1
+          all_recruited:
+            type: "value"
+            expected: true
+          state:
+            type: "value"
+            expected: "done"
+
+  - name: "Recruitment Vacancy - Stays open while applicants are missing"
+    steps:
+      - step: "Setup - create job position"
+        action: "create"
+        model: "hr.job"
+        save_as: "job"
+        values:
+          name: "Test Job Auto Done 2"
+
+      - step: "Setup - create vacancy in draft"
+        action: "create"
+        model: "recruitment_vacancy"
+        save_as: "vacancy"
+        as_user: "base.user_admin"
+        values:
+          job_id: "EVAL: registry['job'].id"
+          applicant_number: 2
+          date_start: 2025-01-01
+          date_end: 2025-12-31
+
+      - step: "Setup - confirm vacancy"
+        action: "call"
+        target: "vacancy"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Setup - approve vacancy to open"
+        action: "call"
+        target: "vacancy"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Create applicant A"
+        action: "create"
+        model: "recruitment_applicant"
+        save_as: "applicant_a"
+        as_user: "base.user_admin"
+        values:
+          applicant_name: "Test Auto Done A"
+          job_id: "EVAL: registry['job'].id"
+          vacancy_id: "EVAL: registry['vacancy'].id"
+          date: 2025-01-15
+
+      - step: "Confirm applicant A"
+        action: "call"
+        target: "applicant_a"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve applicant A to open"
+        action: "call"
+        target: "applicant_a"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Mark applicant A as done"
+        action: "call"
+        target: "applicant_a"
+        method: "action_done"
+        as_user: "base.user_admin"
+        context:
+          bypass_policy_check: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+      - step: "Recruit applicant A"
+        action: "call"
+        target: "applicant_a"
+        method: "action_recruit"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "recruited"
+
+      - step: "Create applicant B"
+        action: "create"
+        model: "recruitment_applicant"
+        save_as: "applicant_b"
+        as_user: "base.user_admin"
+        values:
+          applicant_name: "Test Auto Done B"
+          job_id: "EVAL: registry['job'].id"
+          vacancy_id: "EVAL: registry['vacancy'].id"
+          date: 2025-01-15
+
+      - step: "Assert vacancy still open"
+        action: "assert"
+        target: "vacancy"
+        refresh: true
+        asserts:
+          applicant_recruited:
+            type: "value"
+            expected: 1
+          all_recruited:
+            type: "value"
+            expected: false
+          state:
+            type: "value"
+            expected: "open"

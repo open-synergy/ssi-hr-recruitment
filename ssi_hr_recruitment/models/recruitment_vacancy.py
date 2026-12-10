@@ -296,31 +296,34 @@ Solution: Set expected join date on or after start date
     )
 
     @api.depends(
+        "applicant_number",
         "applicant_ids",
-        "applicant_ids.is_employee_created",
+        "applicant_ids.state",
     )
-    def _compute_total_applicant_recruited(self):
+    def _compute_all_recruited(self):
+        """Fill the recruited counter and the all-recruited flag together.
+
+        Both fields share this method on purpose. ``all_recruited`` is read
+        by the ``filter_pre_domain`` of the ``open_2_done`` automation, so
+        it must be derived from a local value and never from the stored
+        ``applicant_recruited`` of the same record, which could still hold
+        its previous value at that moment.
+
+        :return: nothing; assigns ``applicant_recruited`` and
+            ``all_recruited``
+        """
         for record in self:
-            record.applicant_recruited = 0
             recruited = record.applicant_ids.filtered(lambda x: x.state == "recruited")
-            if recruited:
-                record.applicant_recruited = len(recruited.ids)
+            total_recruited = len(recruited)
+            result = record.applicant_number == total_recruited
+            record.applicant_recruited = total_recruited
+            record.all_recruited = result
 
     applicant_recruited = fields.Integer(
         string="Recruited",
-        compute="_compute_total_applicant_recruited",
+        compute="_compute_all_recruited",
         store=True,
     )
-
-    @api.depends(
-        "applicant_number",
-        "applicant_recruited",
-    )
-    def _compute_all_recruited(self):
-        for record in self:
-            record.all_recruited = False
-            if record.applicant_number == record.applicant_recruited:
-                record.all_recruited = True
 
     all_recruited = fields.Boolean(
         string="All Recruited",
